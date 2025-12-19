@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+
+class Hotel {
+public:
+    string guestName;
+    int roomNumber;
+    int days;
+    float pricePerDay;
+
+    void addGuest() {
+        cin >> guestName;
+        cin >> roomNumber;
+        cin >> days;
+        cin >> pricePerDay;
+    }
+
+    void showGuest() {
+        cout << guestName << endl;
+        cout << roomNumber << endl;
+        cout << days << endl;
+        cout << pricePerDay << endl;
+    }
+
+    float calculateBill() {
+        return days * pricePerDay;
+    }
+};
+
+int main() {
+    Hotel h;
+    int choice;
+
+    do {
+        cout << "1 Add Guest\n";
+        cout << "2 Show Guest\n";
+        cout << "3 Show Bill\n";
+        cout << "4 Exit\n";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            h.addGuest();
+            break;
+        case 2:
+            h.showGuest();
+            break;
+        case 3:
+            cout << h.calculateBill() << endl;
+            break;
+        }
+    } while (choice != 4);
+
+    return 0;
+}
